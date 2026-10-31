@@ -1,0 +1,36 @@
+# Reference: <https://postmarketos.org/devicepkg>
+maintainer="DraVee <chimera@dravee.dev>"
+pkgname=device-samsung-lt02wifi
+pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210)"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="armv7"
+options="!check !archcheck"
+depends="
+	linux-samsung-lt02wifi
+	mkbootimg
+	postmarketos-base
+	"
+makedepends="devicepkg-dev"
+subpackages="$pkgname-nonfree-firmware:nonfree_firmware"
+source="deviceinfo"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+nonfree_firmware() {
+	pkgdesc="Wi-Fi firmware of the Marvell SD8787 (mwifiex_sdio)"
+	depends="linux-firmware-mrvl wireless-regdb"
+	mkdir "$subpkgdir"
+}
+
+sha512sums="
+783edb8819cb5c8c129e231e06df793d859b74a4b6d21edbcfe8436e1f85b7a7f0c36066290d31b7eeaaf4e63440eff67c315d3f4aa726ec53951ba6f7d9a332  deviceinfo
+"

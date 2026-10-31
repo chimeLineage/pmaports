@@ -1,0 +1,75 @@
+# Reference: <https://postmarketos.org/vendorkernel>
+# Kernel config: lt02/pmos.config of the kernel tree on allnoconfig (lt02/build.sh pmos), the
+# "community" rules of v26.06 and main checked by lt02/kconfigcheck.py
+maintainer="DraVee <chimera@dravee.dev>"
+pkgname=linux-samsung-lt02wifi
+pkgver=6.6.143
+pkgrel=0
+pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi kernel (Linux 6.6 with PXA986 support)"
+arch="armv7"
+_carch="arm"
+_flavor="${pkgname#linux-}"
+url="https://accord.dravee.dev/chimeLineage/android_kernel_samsung_lt02wifi-6.6"
+license="GPL-2.0-only"
+options="!strip !check !tracedeps pmb:cross-native pmb:kconfigcheck-community"
+makedepends="
+	bc
+	bison
+	clang
+	devicepkg-dev
+	elfutils-dev
+	findutils
+	flex
+	linux-headers
+	lld
+	llvm
+	openssl-dev
+	pahole
+	perl
+	python3
+	xz
+	zstd
+"
+
+# Source: branch pmos of the kernel tree
+_commit="75c4651ec59f188e9cc4e2dd5c184b2e898f3580"
+_config="config-$_flavor.$arch"
+source="
+	$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz
+	$_config
+"
+builddir="$srcdir/android_kernel_samsung_lt02wifi-6.6"
+
+prepare() {
+	default_prepare
+	cp -v "$srcdir/$_config" .config
+}
+
+build() {
+	unset LDFLAGS
+	make ARCH="$_carch" LLVM=1 \
+		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-postmarketOS"
+}
+
+package() {
+	install -Dm644 "$builddir/arch/$_carch/boot/zImage" \
+		"$pkgdir/boot/vmlinuz"
+
+	make modules_install dtbs_install \
+		ARCH="$_carch" \
+		LLVM=1 \
+		INSTALL_PATH="$pkgdir"/boot/ \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
+		INSTALL_MOD_STRIP=1 \
+		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs
+	rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
+
+	install -D "$builddir"/include/config/kernel.release \
+		"$pkgdir"/usr/share/kernel/$_flavor/kernel.release
+}
+
+# The tarball's sum comes from "pmbootstrap checksum linux-samsung-lt02wifi" once the
+# kernel repo can be downloaded without a login; until then build with --src
+sha512sums="
+39f9629fa1ce8fe0524e6915cc1c5c4d764fd6e5caace7f07f4feac008c90f27a963111b323f842b07289fe6fb0c78c67432c5207395be2334842e23c479271a  config-samsung-lt02wifi.armv7
+"

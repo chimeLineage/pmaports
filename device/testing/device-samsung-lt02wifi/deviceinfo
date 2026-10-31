@@ -1,0 +1,43 @@
+# Reference: <https://postmarketos.org/deviceinfo>
+# Please use double quotes only. You can source this file in shell scripts.
+
+deviceinfo_format_version="0"
+deviceinfo_name="Samsung Galaxy Tab 3 7.0 Wi-Fi"
+deviceinfo_manufacturer="Samsung"
+deviceinfo_codename="samsung-lt02wifi"
+deviceinfo_year="2013"
+deviceinfo_arch="armv7"
+
+# Device related
+deviceinfo_chassis="tablet"
+deviceinfo_external_storage="true"
+deviceinfo_screen_width="1024"
+deviceinfo_screen_height="600"
+deviceinfo_drm="true"
+deviceinfo_create_initfs_extra="true"
+
+# The Sbl passes ATAGs, which the zImage folds into the appended DTB. It
+# ignores the boot.img command line: the kernel's arguments are the DT bootargs
+# with the Sbl's own appended, and the initramfs finds pmOS_boot and pmOS_root
+# by their labels
+deviceinfo_append_dtb="true"
+deviceinfo_dtb="marvell/pxa986-samsung-lt02wifi"
+
+# Bootloader related: the offsets of the Lineage 17.1 boot.img. The Sbl loads
+# the ramdisk at 0x01100000 whatever they say, and the kernel takes its size
+# from CONFIG_CMDLINE_INITRD_SIZE (16M)
+deviceinfo_flash_method="heimdall-bootimg"
+deviceinfo_generate_bootimg="true"
+deviceinfo_flash_offset_base="0x10000000"
+deviceinfo_flash_offset_kernel="0x00008000"
+deviceinfo_flash_offset_ramdisk="0x01000000"
+deviceinfo_flash_offset_second="0x00f00000"
+deviceinfo_flash_offset_tags="0x00000100"
+deviceinfo_flash_pagesize="2048"
+deviceinfo_flash_sparse="true"
+deviceinfo_flash_kernel_on_update="true"
+
+# Heimdall related: the boot.img goes to KERNEL (12 MiB). The boot chain, the
+# radio and EFS (IMEI) partitions and the TWRP in RECOVERY are never written
+deviceinfo_flash_heimdall_partition_kernel="KERNEL"
+deviceinfo_partition_blacklist="MRD,MRD_BK,BOTA0,SBL2,SBL,EFS,PARAM,MODEM,NVM,MEP,RECOVERY"
