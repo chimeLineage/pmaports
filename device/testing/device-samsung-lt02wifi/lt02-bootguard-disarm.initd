@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+# The kernel's boot guard (lt02_bootguard) sends every restart to the recovery
+# (TWRP), and with lt02_bootguard.deadline resets into it, until userspace says
+# the boot is good: the last service of the default runlevel says so.
+description="Disarm the SM-T210 boot guard once the boot is good"
+
+depend() {
+	after *
+}
+
+start() {
+	ebegin "Disarming the SM-T210 boot guard"
+	echo 0 > /sys/module/lt02_bootguard/parameters/armed
+	eend $?
+}
