@@ -1,0 +1,62 @@
+From 71a4ea87b31f48d5def2113ae581cc9b3a0d983e Mon Sep 17 00:00:00 2001
+From: AO55 <AO55@dravee.dev>
+Date: Sat, 31 Oct 2026 16:14:34 -0300
+Subject: [PATCH 2/2] rotation-manager: Keep portrait on panels that are
+ landscape natively
+
+On lock, phones are forced to portrait by keeping the prelock transform
+when it is untilted and using normal otherwise. That assumes the panel
+is portrait natively. A panel that is landscape natively (the Samsung
+Galaxy Tab 3 7.0's 1024x600 panel, mounted in a portrait tablet, with
+panel orientation 270) is portrait with a tilted transform, so the lock
+forced normal and turned the screen sideways; phoc then saves that
+state and restores it on every start.
+
+It happens even on tablets: the lock screen comes up before the mode
+manager knows the chassis, and an unknown device type counts as a
+phone.
+
+Keep the prelock transform on such panels, as rotateinfo already
+treats a monitor wider than tall as landscape.
+
+Signed-off-by: AO55 <AO55@dravee.dev>
+---
+ src/rotation-manager.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/src/rotation-manager.c b/src/rotation-manager.c
+index e028d50..8560bb1 100644
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -241,6 +241,7 @@ fixup_lockscreen_orientation (PhoshRotationManager *self, gboolean lock)
+   PhoshShell *shell = phosh_shell_get_default ();
+   PhoshModeManager *mode_manager = phosh_shell_get_mode_manager(shell);
+   PhoshMonitorTransform transform;
++  gboolean landscape_panel;
+ 
+   g_return_if_fail (PHOSH_IS_MODE_MANAGER (mode_manager));
+ 
+@@ -262,9 +263,17 @@ fixup_lockscreen_orientation (PhoshRotationManager *self, gboolean lock)
+       g_debug ("Saving prelock transform %d", self->prelock_transform);
+     }
+ 
+-    /* Use prelock transform if portrait, else use normal */
+-    transform = (self->prelock_transform % 2) == 0 ? self->prelock_transform :
+-      PHOSH_MONITOR_TRANSFORM_NORMAL;
++    /*
++     * Use prelock transform if portrait, else use normal. A panel that is
++     * landscape natively (wider than tall, like a 1024x600 panel mounted in
++     * a portrait tablet) is portrait with the tilted transforms and
++     * landscape with normal, so keep the prelock transform there.
++     */
++    landscape_panel = self->monitor->width > self->monitor->height;
++    if (landscape_panel || !phosh_monitor_transform_is_tilted (self->prelock_transform))
++      transform = self->prelock_transform;
++    else
++      transform = PHOSH_MONITOR_TRANSFORM_NORMAL;
+     g_debug ("Forcing portrait transform: %d", transform);
+   } else {
+     if (self->prelock_transform == -1) {
+-- 
+2.56.0
+
