@@ -4,7 +4,7 @@
 maintainer="DraVee <chimera@dravee.dev>"
 pkgname=linux-samsung-lt02wifi
 pkgver=6.6.143
-pkgrel=0
+pkgrel=1
 pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi kernel (Linux 6.6 with PXA986 support)"
 arch="armv7"
 _carch="arm"
@@ -49,6 +49,10 @@ build() {
 	unset LDFLAGS
 	make ARCH="$_carch" LLVM=1 \
 		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-postmarketOS"
+	# The Sbl leaves the boot.img ramdisk at 0x01100000: the decompressed kernel has to end before it,
+	# and the decompressor's copy of the zImage go past it (CONFIG_ARM_ZIMAGE_RELOC_MIN)
+	python3 lt02/check-window.py System.map .config arch/arm/boot/zImage \
+		arch/arm/boot/dts/marvell/pxa986-samsung-lt02wifi.dtb
 }
 
 package() {

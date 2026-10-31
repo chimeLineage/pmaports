@@ -21,7 +21,8 @@ deviceinfo_create_initfs_extra="true"
 # with the Sbl's own appended, and the initramfs finds pmOS_boot and pmOS_root
 # by their labels
 deviceinfo_append_dtb="true"
-deviceinfo_dtb="marvell/pxa986-samsung-lt02wifi"
+# dtbs_install of this 6.6 puts the arm DTBs flat in /boot/dtbs, without marvell/
+deviceinfo_dtb="pxa986-samsung-lt02wifi"
 
 # Bootloader related: the offsets of the Lineage 17.1 boot.img. The Sbl loads
 # the ramdisk at 0x01100000 whatever they say, and the kernel takes its size
