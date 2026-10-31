@@ -3,7 +3,7 @@ maintainer="DraVee <chimera@dravee.dev>"
 pkgname=device-samsung-lt02wifi
 pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210)"
 pkgver=1
-pkgrel=1
+pkgrel=2
 url="https://postmarketos.org"
 license="MIT"
 arch="armv7"
@@ -32,5 +32,5 @@ nonfree_firmware() {
 }
 
 sha512sums="
-fa4a02129b90fe70ed63d9bede690f0dc9fa087a7d9e683bb26b5429bd0eb75bd0960fd72d21d0f2e375daf9f15706aa7d5b454bfb2e3fb6d879554cf5ba4e81  deviceinfo
+698c25a5485e31e63591449d8a70b059994c9d09a2bebf928683e3c866472cb4bf513a75639cc6fd61d54fa0b55ccc26de9b8362902a32edf67c8c628bdefba0  deviceinfo
 "

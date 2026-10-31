@@ -38,7 +38,10 @@ deviceinfo_flash_pagesize="2048"
 deviceinfo_flash_sparse="true"
 deviceinfo_flash_kernel_on_update="true"
 
-# Heimdall related: the boot.img goes to KERNEL (12 MiB). The boot chain, the
-# radio and EFS (IMEI) partitions and the TWRP in RECOVERY are never written
+# Heimdall related: the boot.img goes to KERNEL (12 MiB). The boot chain and the
+# radio and EFS (IMEI) partitions are never written. RECOVERY (TWRP) is not in
+# the list because pmbootstrap also checks the initfs partition of
+# heimdall-isorec, which defaults to RECOVERY; the TWRP zip of a bootimg device
+# writes only TWRP's /boot (KERNEL) and the install partition
 deviceinfo_flash_heimdall_partition_kernel="KERNEL"
-deviceinfo_partition_blacklist="MRD,MRD_BK,BOTA0,SBL2,SBL,EFS,PARAM,MODEM,NVM,MEP,RECOVERY"
+deviceinfo_partition_blacklist="MRD,MRD_BK,BOTA0,SBL2,SBL,EFS,PARAM,MODEM,NVM,MEP"
