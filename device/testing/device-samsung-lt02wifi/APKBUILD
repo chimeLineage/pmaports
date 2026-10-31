@@ -3,7 +3,7 @@ maintainer="DraVee <chimera@dravee.dev>"
 pkgname=device-samsung-lt02wifi
 pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210)"
 pkgver=1
-pkgrel=4
+pkgrel=5
 url="https://postmarketos.org"
 license="MIT"
 arch="armv7"
@@ -21,12 +21,14 @@ install="
 subpackages="
 	$pkgname-nonfree-firmware:nonfree_firmware
 	$pkgname-openrc
+	$pkgname-sxmo:sxmo_profile
 	"
 source="
 	deviceinfo
 	80-device-samsung-lt02wifi.preset
 	lt02-bootguard-disarm.service
 	lt02-bootguard-disarm.initd
+	sxmo-deviceprofile.sh
 	"
 
 build() {
@@ -47,6 +49,14 @@ openrc() {
 	mkdir -p "$subpkgdir"
 }
 
+sxmo_profile() {
+	pkgdesc="Sxmo device profile: the buttons and the touchscreen"
+	install_if="$pkgname=$pkgver-r$pkgrel sxmo-utils"
+	# abuild refuses the comma of the name sxmo looks for in a source file
+	install -Dm755 "$srcdir"/sxmo-deviceprofile.sh \
+		"$subpkgdir"/usr/bin/sxmo_deviceprofile_samsung,lt02wifi.sh
+}
+
 nonfree_firmware() {
 	pkgdesc="Wi-Fi firmware of the Marvell SD8787 (mwifiex_sdio)"
 	depends="linux-firmware-mrvl wireless-regdb"
@@ -58,4 +68,5 @@ d2fb7e032d82bb6dff7883656e9d0bad6de0fddbf5fa8c6cb76e698885374793610e83a24dcfa90c
 5bc18980ef0f0d60ff975a815919bc7649782987d39585fd66597a9d9f1ff6b8f97105ad5dd098735d7d7b4fb69bc795ec5ea1cfcd1d35f73b3b3dbc39de9a3d  80-device-samsung-lt02wifi.preset
 b6d9a5133a89386cb674cf3c7a2af088888e88ea59e7dafbf354a29641d21ab7977172dd3d574f7b60e8776d4b39ed52ff375b2c1d578de2158362996d8b2fd8  lt02-bootguard-disarm.service
 89518281826dd1aa36eb4a7e7108241c9e186f2ad3450395b0fbcb2ed30c0a5dab4afe865cf0fc1d2481bd742a34160566bf7656447ea65e3a2a3c69adc1ae2d  lt02-bootguard-disarm.initd
+d5898b139a8eef828b4e42cda2822389cca8b605cf8dd5cc4f79e102d7af0e3e817618f8f4c2d1674c5914b0962ef2458dbc688973a0926f390044fad6d77578  sxmo-deviceprofile.sh
 "
