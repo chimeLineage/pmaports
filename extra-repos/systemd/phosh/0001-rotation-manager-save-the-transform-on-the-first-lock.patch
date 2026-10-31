@@ -1,0 +1,33 @@
+From 1b6198dcc39a77641b453854e6190c164db9a432 Mon Sep 17 00:00:00 2001
+From: AO55 <AO55@dravee.dev>
+Date: Sat, 31 Oct 2026 13:38:55 -0300
+Subject: [PATCH 1/2] rotation-manager: Save the transform on the first lock
+
+prelock_transform is -1 while no lock is active, and the lock fixup
+saves the current transform only then. Nothing set it to -1 before the
+first lock, so the object's zeroed memory made it normal and the first
+lock "restored" normal instead of saving the transform in use.
+
+On a portrait panel that went unnoticed, as normal is portrait there.
+
+Signed-off-by: AO55 <AO55@dravee.dev>
+---
+ src/rotation-manager.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/rotation-manager.c b/src/rotation-manager.c
+index 0645fa7..f3c5555 100644
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -611,6 +611,8 @@ static void
+ phosh_rotation_manager_init (PhoshRotationManager *self)
+ {
+   self->cancel = g_cancellable_new ();
++  /* No lock yet: the first lock saves the transform it finds */
++  self->prelock_transform = -1;
+ }
+ 
+ 
+-- 
+2.56.0
+

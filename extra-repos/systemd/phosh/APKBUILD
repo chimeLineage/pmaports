@@ -7,7 +7,7 @@ maintainer="Stefan Hansson <newbyte@postmarketos.org>"
 pkgname=phosh
 _pkgver=0.58.0
 pkgver=9999$_pkgver
-pkgrel=0
+pkgrel=1
 pkgdesc="Wayland shell for GNOME on mobile devices"
 # armhf: blocked by gnome-shell-schemas
 arch="all !armhf"
@@ -77,7 +77,10 @@ subpackages="
 	$pkgname-schemas::noarch
 	$pkgname-systemd
 	"
-source="https://sources.phosh.mobi/releases/phosh/phosh-${_pkgver/_/.}.tar.xz"
+source="https://sources.phosh.mobi/releases/phosh/phosh-${_pkgver/_/.}.tar.xz
+	0001-rotation-manager-save-the-transform-on-the-first-lock.patch
+	0002-rotation-manager-keep-portrait-on-landscape-panels.patch
+	"
 builddir="$srcdir/$pkgname-${_pkgver/_/.}"
 somask="libphoshsearch.so"
 # crossdirect disabled because the ARMv7 cross compiler crashes internally with LTO
@@ -127,4 +130,6 @@ schemas() {
 
 sha512sums="
 df60a8e161b271bf14c477d589d00759e06b003f8ed0fb21120eff9ddfd1880d9bf0b38867376b7d6d5035147d7940b7645efa60b7efc6f0a9d646fbbf03e95d  phosh-0.58.0.tar.xz
+823fc23d3ed3bb31810d99a8a4805e4dcc38e4b866e2b8160418b6e296b55a925eff8b3b358016d1af64919fe7bcb1112c69396f35d8cf189268f1ddf281c86c  0001-rotation-manager-save-the-transform-on-the-first-lock.patch
+948b420442717760d879347b2e36af8a4f83bd572467482ae687e167e5c2d03aea810eda8931ede09df5757f27fd151415214be166d3391ed8e001b50c58cf41  0002-rotation-manager-keep-portrait-on-landscape-panels.patch
 "
