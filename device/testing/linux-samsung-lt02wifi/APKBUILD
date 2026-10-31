@@ -4,7 +4,7 @@
 maintainer="DraVee <chimera@dravee.dev>"
 pkgname=linux-samsung-lt02wifi
 pkgver=6.6.143
-pkgrel=7
+pkgrel=8
 pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi kernel (Linux 6.6 with PXA986 support)"
 arch="armv7"
 _carch="arm"
@@ -32,7 +32,7 @@ makedepends="
 "
 
 # Source: branch pmos of the kernel tree
-_commit="3fc7a0c4141d49de2e9c92d01a925d3f705f7440"
+_commit="df486981ce357766246d99b02156a71917d3b45b"
 _config="config-$_flavor.$arch"
 source="
 	$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz
@@ -73,6 +73,6 @@ package() {
 }
 
 sha512sums="
-7088cb6a5206b5271a7d763339aba97944862c370f0575150a235b69c8b0eeb31d6944f4d0730bd931234ed512cb9304db15d2fd2df185f7dc0085ad918f871a  linux-samsung-lt02wifi-3fc7a0c4141d49de2e9c92d01a925d3f705f7440.tar.gz
-f84f126e46817dd7d9a34d27d700645f2279b58de18b5509bf7678d8cd89da24fa00d129c786f973702f2640a2c11b434aa4cfc36139b8d5006843ad9506d714  config-samsung-lt02wifi.armv7
+b3cfa1362f5763054b5e685b2e3c06bf68154c30178378cd1e9b551de4463763732a771a22aae1fc45da0e0e516831c6024f3c6479a4f38e3f0a556ea6d290b3  linux-samsung-lt02wifi-df486981ce357766246d99b02156a71917d3b45b.tar.gz
+2d69e58b2203a6ec7662b8869999277f964815acc6eb260bdb87660d57cd3fefde38b50c6194d9afc42e0401cf9fa50f634399e1d1d08e3668f94fca3b2f1fbe  config-samsung-lt02wifi.armv7
 "
