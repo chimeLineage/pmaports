@@ -1,0 +1,15 @@
+# The kernel's boot guard (lt02_bootguard) sends every restart to the recovery
+# (TWRP) until userspace says the boot is good, so a boot that hangs comes back
+# by itself. The boot is good once logins work: getty, sshd and the user
+# sessions are up.
+[Unit]
+Description=Disarm the SM-T210 boot guard once the boot is good
+After=getty.target sshd.service systemd-user-sessions.service
+ConditionPathExists=/sys/module/lt02_bootguard/parameters/armed
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo 0 > /sys/module/lt02_bootguard/parameters/armed'
+
+[Install]
+WantedBy=multi-user.target

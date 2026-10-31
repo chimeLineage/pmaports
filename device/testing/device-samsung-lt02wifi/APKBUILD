@@ -3,7 +3,7 @@ maintainer="DraVee <chimera@dravee.dev>"
 pkgname=device-samsung-lt02wifi
 pkgdesc="Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210)"
 pkgver=1
-pkgrel=2
+pkgrel=3
 url="https://postmarketos.org"
 license="MIT"
 arch="armv7"
@@ -15,7 +15,12 @@ depends="
 	"
 makedepends="devicepkg-dev"
 subpackages="$pkgname-nonfree-firmware:nonfree_firmware"
-source="deviceinfo"
+source="
+	deviceinfo
+	80-device-samsung-lt02wifi.preset
+	lt02-bootguard-disarm.service
+	lt02-bootguard-disarm.start
+	"
 
 build() {
 	devicepkg_build $startdir $pkgname
@@ -23,6 +28,11 @@ build() {
 
 package() {
 	devicepkg_package $startdir $pkgname
+
+	# The kernel's boot guard sends every restart to TWRP until the boot is good
+	install -Dm644 -t "$pkgdir"/usr/lib/systemd/system "$srcdir"/lt02-bootguard-disarm.service
+	install -Dm644 -t "$pkgdir"/usr/lib/systemd/system-preset "$srcdir"/80-device-samsung-lt02wifi.preset
+	install -Dm755 -t "$pkgdir"/etc/local.d "$srcdir"/lt02-bootguard-disarm.start
 }
 
 nonfree_firmware() {
@@ -32,5 +42,8 @@ nonfree_firmware() {
 }
 
 sha512sums="
-698c25a5485e31e63591449d8a70b059994c9d09a2bebf928683e3c866472cb4bf513a75639cc6fd61d54fa0b55ccc26de9b8362902a32edf67c8c628bdefba0  deviceinfo
+d2fb7e032d82bb6dff7883656e9d0bad6de0fddbf5fa8c6cb76e698885374793610e83a24dcfa90c53d55e3fe26ec40d41231dbc5960d44dc2ca3d533a68e424  deviceinfo
+5bc18980ef0f0d60ff975a815919bc7649782987d39585fd66597a9d9f1ff6b8f97105ad5dd098735d7d7b4fb69bc795ec5ea1cfcd1d35f73b3b3dbc39de9a3d  80-device-samsung-lt02wifi.preset
+b6d9a5133a89386cb674cf3c7a2af088888e88ea59e7dafbf354a29641d21ab7977172dd3d574f7b60e8776d4b39ed52ff375b2c1d578de2158362996d8b2fd8  lt02-bootguard-disarm.service
+f716a51549aa106a55f008048232de48d61019719d7b437ca2767ab168bda527a625f8149388f02c9760d04afd76bb2e37c9c3f4a6c9d2049ea4a6cde8008a3c  lt02-bootguard-disarm.start
 "

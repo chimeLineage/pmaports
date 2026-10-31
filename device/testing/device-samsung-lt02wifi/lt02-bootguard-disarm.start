@@ -1,0 +1,3 @@
+#!/bin/sh
+# OpenRC: local runs last, so the boot is good; see lt02-bootguard-disarm.service
+[ -e /sys/module/lt02_bootguard/parameters/armed ] && echo 0 > /sys/module/lt02_bootguard/parameters/armed
