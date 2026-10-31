@@ -15,6 +15,10 @@ deviceinfo_screen_width="1024"
 deviceinfo_screen_height="600"
 deviceinfo_drm="true"
 deviceinfo_create_initfs_extra="true"
+# The initramfs extracts initramfs-extra with busybox "gzip -d" (postmarketos-initramfs init_functions.sh,
+# extract_initramfs_extra); mkinitfs compresses it with zstd unless told, and the boot stops there
+# ("gzip: invalid magic", first pmOS boot, 31/10). Both together do not fit KERNEL (12 MiB)
+deviceinfo_initfs_extra_compression="gzip"
 
 # The Sbl passes ATAGs, which the zImage folds into the appended DTB. It
 # ignores the boot.img command line: the kernel's arguments are the DT bootargs
